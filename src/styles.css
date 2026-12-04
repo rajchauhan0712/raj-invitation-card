@@ -253,3 +253,7 @@ body[class*="paper-"]::before{background:radial-gradient(ellipse at 50% 45%,tran
 body[class*="paper-"] .arch{background:#fffaf03d;box-shadow:0 10px 30px #6e1f2f1f,inset 0 0 40px #fff8e633}
 body[class*="paper-"] .orn{background:linear-gradient(90deg,transparent,var(--gold) 28%,transparent 40%,transparent 60%,var(--gold) 72%,transparent)}
 body[class*="paper-"] .orn::after{background:none}
+
+body.paper-beige{--paper:url("./assets/paper-beige.jpg")}
+body.paper-cream{--paper:url("./assets/paper-cream.jpg")}
+body.paper-rose{--paper:url("./assets/paper-rose.jpg")}

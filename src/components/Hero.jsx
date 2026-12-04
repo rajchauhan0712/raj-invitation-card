@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import Rv, { Lines } from './Rv'
 import { typeText } from '../utils'
-import deity from '../assets/deity.png'
 import logo from '../assets/logo.png'
 
 export default function Hero({ d, start }) {
@@ -23,7 +22,6 @@ export default function Hero({ d, start }) {
   return (
     <section id="s1">
       <div className="arch">
-        <img className="deity" alt="" src={deity} />
         <img className="logo" alt="R & M" src={logo} />
         <Rv as="p" className="sm" style={{ color: 'var(--wine)', fontWeight: 500 }}>॥ શ્રી રાજ શ્યામાજી સહાય ॥</Rv>
         <p className="kicker" style={{ marginTop: 10 }}>પ્રણામ</p>

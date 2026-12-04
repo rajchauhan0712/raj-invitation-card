@@ -249,7 +249,6 @@ body.paper-cream{--ivory:#faf0da;--blush:#f1e0c0}
 body.paper-rose{--ivory:#f6dfd6;--blush:#efc9c4}
 body[class*="paper-"]{background:var(--ivory)}
 body[class*="paper-"]::before{background:radial-gradient(ellipse at 50% 45%,transparent 55%,#5a3a1a2e 100%),var(--paper) 0 0/340px 340px repeat}
-.deity{display:block;width:170px;max-width:62%;height:auto;margin:-10px auto 4px;filter:drop-shadow(0 6px 8px #4a132033)}
 body[class*="paper-"] .arch{background:#fffaf03d;box-shadow:0 10px 30px #6e1f2f1f,inset 0 0 40px #fff8e633}
 body[class*="paper-"] .orn{background:linear-gradient(90deg,transparent,var(--gold) 28%,transparent 40%,transparent 60%,var(--gold) 72%,transparent)}
 body[class*="paper-"] .orn::after{background:none}

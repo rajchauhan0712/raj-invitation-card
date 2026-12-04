@@ -45,7 +45,6 @@ export default function SaveTheDate({ d, onReveal }) {
   const w = d.wedding
   return (
     <section id="s2" className={revealed ? 'done' : ''}>
-      <Rv as="p" className="kicker">SAVE THE DATE</Rv>
       <Rv as="h2" style={{ fontSize: 28 }}>તારીખ જાણવા ટેસલ ખેંચો</Rv>
       <div className="rodwrap" id="rw">
         <div className="rod" style={{ top: 0 }} />

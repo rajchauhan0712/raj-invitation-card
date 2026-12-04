@@ -25,9 +25,6 @@ export default function Hero({ d, start }) {
         <img className="logo" alt="R & M" src={logo} />
         <Rv as="p" className="sm" style={{ color: 'var(--wine)', fontWeight: 500 }}>॥ શ્રી પ્રાણનાથાય નમઃ ॥</Rv>
         <Rv as="p" className="sm" style={{ color: 'var(--wine)', fontWeight: 500 }}>॥ શ્રી રાજ શ્યામાજી સહાય ॥</Rv>
-        
-
-        ॥ શ્રી પ્રાણનાથાય નમઃ ॥
         <Rv as="p" style={{ marginTop: 22, fontSize: 13, opacity: 0.8 }}></Rv>
         <p className="kicker" style={{ marginTop: 10 }}>પ્રણામ</p>
         <Rv as="p" className="sm">પ્રભુતામાં પગલાં માંડે, શ્યામાજી તારા બાળ,<br />સઘળું સોંપ્યું તુજને, ધણી લેજો તમે સંભાળ.</Rv>

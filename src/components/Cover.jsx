@@ -30,9 +30,8 @@ export default function Cover({ coverDate, opened, gone, onOpen }) {
     <div id="cover" className={gone ? 'go' : ''}>
       <Decor />
       <div className="ct">
-        <span style={{ fontSize: 12, opacity: 0.85 }}>॥ શ્રી રાજ શ્યામાજી સહાય ॥</span><br />
-        ॥ શ્રી પ્રાણનાથાય નમઃ ॥<br />
-        ॥ શ્રી અક્ષરાતીતાય નમઃ ॥
+        <span style={{ fontSize: 12, opacity: 0.85 }}> ॥ શ્રી પ્રાણનાથાય નમઃ ॥</span><br />
+        ॥ શ્રી અક્ષરાતીતાય નમઃ ॥<br />
       </div>
       <div className={`gate${opened ? ' open' : ''}`} id="book">
         <div className="gin">

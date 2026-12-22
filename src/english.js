@@ -9,7 +9,7 @@ export const english = {
   hero: {
     blessing1: '॥ Shri Prannathaya Namah ॥',
     blessing2: 'With the grace of Shri Raj Shyamaji',
-    greeting: 'Our salutations',
+    greeting: 'Pranam Ji',
     verse: 'As you begin this new chapter, may the divine guide and bless your journey together.',
     together: 'Together',
     invitation: 'You and your family are warmly invited to celebrate the wedding.',

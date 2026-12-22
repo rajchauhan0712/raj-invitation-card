@@ -1,8 +1,6 @@
 const Corner = () => (
-  <svg viewBox="0 0 90 90">
-    <path d="M4 4 H50 M4 4 V50" stroke="#b8923f" strokeWidth="2" fill="none" />
-    <path d="M12 12 Q40 14 44 40 Q16 38 12 12z" fill="#6e1f2f" />
-    <circle cx="18" cy="18" r="3" fill="#e3c779" />
+  <svg viewBox="0 0 90 90" aria-hidden="true">
+    <path d="M4 4 H50 M4 4 V50" stroke="#b88a45" strokeWidth="2" fill="none" />
   </svg>
 )
 export default function Corners() {

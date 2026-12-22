@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
-import { invite } from './data'
+import { invite, inviteEn } from './data'
 import Icons from './components/Icons'
+import LanguageToggle from './components/LanguageToggle'
 import Cover from './components/Cover'
 import Petals, { makePetals } from './components/Petals'
 import Corners from './components/Corners'
@@ -35,7 +36,8 @@ function useProtect(enabled) {
 }
 
 export default function App() {
-  const d = invite
+  const [language, setLanguage] = useState('en')
+  const d = language === 'en' ? inviteEn : invite
   const qp = new URLSearchParams(window.location.search).get('paper')
   const paper = PAPERS.includes(qp) ? qp : d.paper
 
@@ -44,6 +46,13 @@ export default function App() {
   const [petals, setPetals] = useState([])
 
   useProtect(true)
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.title = language === 'en'
+      ? 'Raj & Meshwa · Wedding Invitation'
+      : 'રાજ સાથે મેશ્વા · લગ્ન નિમંત્રણ'
+  }, [language])
 
   useLayoutEffect(() => {
     document.body.classList.add(`paper-${paper}`)
@@ -60,6 +69,7 @@ export default function App() {
 
   const open = useCallback(() => {
     if (opened) return
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     setOpened(true)
     burst(25)
     setTimeout(() => setGone(true), 1300)
@@ -68,16 +78,17 @@ export default function App() {
   return (
     <>
       <Icons />
-      <Cover coverDate={d.coverDate} opened={opened} gone={gone} onOpen={open} />
+      <LanguageToggle language={language} onChange={setLanguage} />
+      <Cover coverDate={d.coverDate} opened={opened} gone={gone} onOpen={open} language={language} />
       <Petals items={petals} />
       <Corners />
-      <Hero d={d} start={gone} />
-      <SaveTheDate d={d} onReveal={() => burst(40)} />
-      <Events events={d.events} />
-      <Family family={d.family} vinit={d.vinit} />
-      <Location venue={d.venue} />
-      <Reception r={d.reception} />
-      <Final />
+      <Hero d={d} start={gone} language={language} />
+      <SaveTheDate d={d} onReveal={() => burst(40)} language={language} />
+      <Events events={d.events} language={language} />
+      <Family family={d.family} vinit={d.vinit} language={language} />
+      <Location venue={d.venue} language={language} />
+      <Reception r={d.reception} language={language} />
+      <Final language={language} />
     </>
   )
 }

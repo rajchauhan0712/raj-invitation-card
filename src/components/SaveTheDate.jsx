@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import Rv from './Rv'
 import { clamp, gcal } from '../utils'
+import { english } from '../english'
 
 const H = 300
 const EASE = 'cubic-bezier(.2,.8,.2,1)'
 
-export default function SaveTheDate({ d, onReveal }) {
+export default function SaveTheDate({ d, onReveal, language }) {
   const [pull, setPull] = useState(0)          // px the tassel is pulled while dragging
   const [dragging, setDragging] = useState(false)
   const [revealed, setRevealed] = useState(false)
@@ -43,9 +44,10 @@ export default function SaveTheDate({ d, onReveal }) {
   }, [d.weddingTs])
 
   const w = d.wedding
+  const en = language === 'en'
   return (
     <section id="s2" className={revealed ? 'done' : ''}>
-      <Rv as="h2" style={{ fontSize: 28 }}>તારીખ જાણવા ટેસલ ખેંચો</Rv>
+      <Rv as="h2" style={{ fontSize: 28 }}>{en ? english.date.heading : 'તારીખ જાણવા ટેસલ ખેંચો'}</Rv>
       <div className="rodwrap" id="rw">
         <div className="rod" style={{ top: 0 }} />
         <div className="scroll" id="sc" style={{ height: pos, transition: dragging ? 'none' : revealed ? `height 1.4s ${EASE}` : 'all .5s' }}>
@@ -60,14 +62,14 @@ export default function SaveTheDate({ d, onReveal }) {
         </div>
         {!handGone && <div className="hand" id="hd">👆</div>}
       </div>
-      <span className="hint" id="hint">{revealed ? d.revealText : 'ટેસલને નીચે ખેંચો'}</span>
+      <span className="hint" id="hint">{revealed ? d.revealText : en ? english.date.hint : 'ટેસલને નીચે ખેંચો'}</span>
       <div id="cd">
-        <div><b>{left.d}</b><span>દિવસ</span></div>
-        <div><b>{left.h}</b><span>કલાક</span></div>
-        <div><b>{left.m}</b><span>મિનિટ</span></div>
-        <div><b>{left.s}</b><span>સેકંડ</span></div>
+        <div><b>{left.d}</b><span>{en ? english.date.days : 'દિવસ'}</span></div>
+        <div><b>{left.h}</b><span>{en ? english.date.hours : 'કલાક'}</span></div>
+        <div><b>{left.m}</b><span>{en ? english.date.minutes : 'મિનિટ'}</span></div>
+        <div><b>{left.s}</b><span>{en ? english.date.seconds : 'સેકંડ'}</span></div>
       </div>
-      <a className="btn" target="_blank" rel="noopener noreferrer" href={gcal(w.calendar)}>📅 કેલેન્ડરમાં ઉમેરો</a>
+      <a className="btn" target="_blank" rel="noopener noreferrer" href={gcal(w.calendar)}>{en ? english.date.calendar : '📅 કેલેન્ડરમાં ઉમેરો'}</a>
     </section>
   )
 }

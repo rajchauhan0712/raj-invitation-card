@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Rv from './Rv'
 import { Gi } from './Icons'
+import { english } from '../english'
 
-export default function Events({ events }) {
+export default function Events({ events, language }) {
   const car = useRef(null)
   const [active, setActive] = useState(0)
 
@@ -27,10 +28,11 @@ export default function Events({ events }) {
     return () => { el.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf) }
   }, [update])
 
+  const en = language === 'en'
   return (
     <section id="fest">
-      <Rv as="p" className="kicker">શુભ અવસરનાં સુગંધી પુષ્પો</Rv>
-      <Rv as="h2" style={{ fontSize: 28 }}>લગ્નના કાર્યક્રમો</Rv>
+      <Rv as="p" className="kicker">{en ? english.events.kicker : 'શુભ અવસરનાં સુગંધી પુષ્પો'}</Rv>
+      <Rv as="h2" style={{ fontSize: 28 }}>{en ? english.events.heading : 'લગ્નના કાર્યક્રમો'}</Rv>
       <div className="car" id="car" ref={car}>
         {events.map((ev, i) => (
           <div key={i} className={`card${active === i ? ' act' : ''}`}>
@@ -41,7 +43,7 @@ export default function Events({ events }) {
             <div className="cbd">
               <h3 className={ev.small ? 's' : undefined}>{ev.title}</h3>
               <p className="sub">{ev.sub}</p>
-              <div className="orn" style={{ '--ivory': '#5a1727', margin: '10px auto' }} />
+              <div className="orn" style={{ '--ivory': '#123e3c', margin: '10px auto' }} />
               <div className="rows">
                 {ev.rows.map(([ico, label, time], j) => (
                   <div key={j}><Gi id={ico} className="gi r" /><span>{label}</span><i /><b>{time}</b></div>

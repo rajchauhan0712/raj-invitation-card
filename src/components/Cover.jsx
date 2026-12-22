@@ -1,11 +1,13 @@
 import { useRef } from 'react'
 import Decor from './Decor'
 import { clamp } from '../utils'
+import { english } from '../english'
 import seal from '../assets/seal.png'
 
-export default function Cover({ coverDate, opened, gone, onOpen }) {
+export default function Cover({ coverDate, opened, gone, onOpen, language }) {
   const dori = useRef(null)
   const st = useRef({ dn: false, y0: 0 })
+  const en = language === 'en'
 
   const back = () => {
     const el = dori.current
@@ -30,12 +32,14 @@ export default function Cover({ coverDate, opened, gone, onOpen }) {
     <div id="cover" className={gone ? 'go' : ''}>
       <Decor />
       <div className="ct">
-        <span style={{ fontSize: 12, opacity: 0.85 }}> ॥ શ્રી પ્રાણનાથાય નમઃ ॥</span><br />
-        ॥ શ્રી અક્ષરાતીતાય નમઃ ॥<br />
+        <span style={{ fontSize: 12, opacity: 0.85 }}>{en ? english.cover.blessing1 : ' ॥ શ્રી પ્રાણનાથાય નમઃ ॥'}</span><br />
+        {en ? english.cover.blessing2 : '॥ શ્રી અક્ષરાતીતાય નમઃ ॥'}<br />
       </div>
       <div className={`gate${opened ? ' open' : ''}`} id="book">
         <div className="gin">
-          <div className="glow"><span>રાજ<br /><em>સાથે</em><br />મેશ્વા</span></div>
+          <div className="glow">
+            <span>{en ? 'Raj' : 'રાજ'}<br /><em>{en ? '&' : 'સાથે'}</em><br />{en ? 'Meshwa' : 'મેશ્વા'}</span>
+          </div>
           <div className="dl dd1" /><div className="dr2 dd1" />
         </div>
         <svg className="arcf2" viewBox="0 0 300 400" preserveAspectRatio="none">
@@ -44,12 +48,12 @@ export default function Cover({ coverDate, opened, gone, onOpen }) {
         </svg>
         <i className="fin" /><i className="pil pl" /><i className="pil pr" />
         <div className="dori" id="dori" ref={dori} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel}>
-          <div className="ln" /><div className="bd3" /><div className="fr3" /><span className="dh">↓ દોરી ખેંચો</span>
+          <div className="ln" /><div className="bd3" /><div className="fr3" /><span className="dh">{en ? english.cover.pull : '↓ દોરી ખેંચો'}</span>
         </div>
         <div className="seal"><img alt="R & M" src={seal} /></div>
       </div>
-      <div className="cb"><span className="lbl">શુભ લગ્ન પત્રિકા</span><span className="dt2">{coverDate}</span></div>
-      <div id="tap">દ્વારની દોરી ખેંચીને દ્વાર ખોલો</div>
+      <div className="cb"><span className="lbl">{en ? english.cover.invitation : 'શુભ લગ્ન પત્રિકા'}</span><span className="dt2">{coverDate}</span></div>
+      <div id="tap">{en ? english.cover.openHint : 'દ્વારની દોરી ખેંચીને દ્વાર ખોલો'}</div>
     </div>
   )
 }

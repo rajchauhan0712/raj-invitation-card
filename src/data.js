@@ -81,7 +81,7 @@ export const inviteEn = {
     'Dear Family and Friends,',
     'With great joy, we share that, by the boundless grace of Shri Raj Shyamaji, auspicious wedding songs are resounding in our home. On this joyous occasion, we are delighted to present the wedding invitation for the beloved son of the Chauhan family.',
   ],
-  groomParents: ['Grandson of Late Manjulaben and Late Shivrambhai Chauhan', 'Son of Nandiniben and Kamleshbhai Chauhan'],
+  groomParents: ['Grandson of Manjulaben and Late Shivrambhai Chauhan', 'Son of Nandiniben and Kamleshbhai Chauhan'],
   groomPlace: 'Native of Kukma · Currently in Tumsar, Maharashtra',
   brideParents: ['Granddaughter of Leelaben and Mahendrabhai Rathod', 'Daughter of Pinaben and Satishbhai Rathod'],
   bridePlace: 'Native of Meghpar · Currently in Sanand, Gujarat',

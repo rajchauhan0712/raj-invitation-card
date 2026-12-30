@@ -133,7 +133,7 @@ export const inviteEn = {
     {
       label: 'With love from the maternal family',
       heading: 'Grandmother and Uncle',
-      lines: ['Late Kantaben Purushottambhai Tank', 'and Ashokbhai Purushottambhai Tank'],
+      lines: ['Kantaben Purushottambhai Tank', 'and Ashokbhai Purushottambhai Tank'],
     },
     {
       label: 'A loving invitation',
